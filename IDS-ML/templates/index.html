@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDS Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>IDS-ML</h2>
+
+    <ul>
+        <li class="active">Dashboard</li>
+        <li>Traffic Logs</li>
+        <li>Threat Detection</li>
+        <li>Analytics</li>
+        <li>Settings</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="topbar">
+        <h1>Intrusion Detection Dashboard</h1>
+
+        <div class="status">
+            System Active
+        </div>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Packets</h3>
+            <p>12,547</p>
+        </div>
+
+        <div class="card">
+            <h3>Threats Detected</h3>
+            <p class="danger">27</p>
+        </div>
+
+        <div class="card">
+            <h3>Normal Traffic</h3>
+            <p class="safe">98%</p>
+        </div>
+
+    </div>
+
+    <div class="prediction-box">
+        <h2>Live Prediction</h2>
+
+        <div class="prediction">
+            {{ prediction }}
+        </div>
+    </div>
+
+    <div class="logs">
+        <h2>Recent Threat Logs</h2>
+
+        <table>
+            <tr>
+                <th>IP Address</th>
+                <th>Attack Type</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>192.168.1.5</td>
+                <td>DDoS</td>
+                <td class="danger">Blocked</td>
+            </tr>
+
+            <tr>
+                <td>10.0.0.7</td>
+                <td>Port Scan</td>
+                <td class="warning">Monitoring</td>
+            </tr>
+
+            <tr>
+                <td>172.16.0.2</td>
+                <td>Normal</td>
+                <td class="safe">Safe</td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

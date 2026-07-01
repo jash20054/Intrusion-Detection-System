@@ -1,0 +1,16 @@
+# Core
+numpy
+pandas
+scikit-learn
+joblib
+
+# Visualization
+matplotlib
+seaborn
+
+# Packet capture / PCAP parsing
+scapy
+
+# Dashboard
+flask
+

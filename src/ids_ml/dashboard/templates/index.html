@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IDS-ML · Security Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/dashboard.css" />
+</head>
+<body>
+
+<!-- ── Sidebar ──────────────────────────────────────────────── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/>
+        <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">IDS-ML</span>
+      <span class="brand-sub">Security Monitor</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#overview"   class="nav-item active" data-section="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </a>
+    <a href="#alerts"     class="nav-item" data-section="alerts">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Alerts
+      <span class="nav-badge" id="navBadge">0</span>
+    </a>
+    <a href="#traffic"    class="nav-item" data-section="traffic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Traffic
+    </a>
+    <a href="#models"     class="nav-item" data-section="models">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      Models
+    </a>
+  </nav>
+
+  <div class="sidebar-status">
+    <div class="status-dot" id="statusDot"></div>
+    <div>
+      <div class="status-label">Engine Status</div>
+      <div class="status-value" id="statusText">Connecting…</div>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Main ─────────────────────────────────────────────────── -->
+<div class="layout">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <h1 class="page-title" id="pageTitle">Overview</h1>
+    <div class="topbar-right">
+      <div class="refresh-indicator" id="refreshRing" title="Last refresh"></div>
+      <div class="uptime-chip mono" id="uptimeChip">⏱ –</div>
+    </div>
+  </header>
+
+  <!-- ── SECTION: Overview ── -->
+  <main class="content" id="sec-overview">
+
+    <!-- KPI strip -->
+    <div class="kpi-grid">
+      <div class="kpi-card" id="kpiPackets">
+        <div class="kpi-icon packets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Packets Seen</div>
+          <div class="kpi-value" id="valPackets">–</div>
+          <div class="kpi-trend" id="trendPackets"></div>
+        </div>
+      </div>
+      <div class="kpi-card" id="kpiFlows">
+        <div class="kpi-icon flows">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Flows Emitted</div>
+          <div class="kpi-value" id="valFlows">–</div>
+          <div class="kpi-trend" id="trendFlows"></div>
+        </div>
+      </div>
+      <div class="kpi-card danger" id="kpiAlerts">
+        <div class="kpi-icon alerts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Total Alerts</div>
+          <div class="kpi-value" id="valAlerts">–</div>
+          <div class="kpi-trend" id="trendAlerts"></div>
+        </div>
+      </div>
+      <div class="kpi-card" id="kpiUptime">
+        <div class="kpi-icon uptime">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="kpi-body">
+          <div class="kpi-label">Uptime</div>
+          <div class="kpi-value mono" id="valUptime">–</div>
+          <div class="kpi-trend" id="trendUptime"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Charts row -->
+    <div class="charts-row">
+      <div class="card chart-card wide">
+        <div class="card-header">
+          <h2>Packet Rate</h2>
+          <span class="card-badge live">LIVE</span>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="packetChart"></canvas>
+        </div>
+      </div>
+      <div class="card chart-card narrow">
+        <div class="card-header">
+          <h2>Protocol Mix</h2>
+        </div>
+        <div class="chart-wrap doughnut-wrap">
+          <canvas id="protoChart"></canvas>
+        </div>
+        <div id="protoLegend" class="proto-legend"></div>
+      </div>
+    </div>
+
+    <!-- Lower row -->
+    <div class="lower-row">
+      <div class="card">
+        <div class="card-header">
+          <h2>Alert Severity Distribution</h2>
+        </div>
+        <div class="chart-wrap sev-wrap">
+          <canvas id="sevChart"></canvas>
+        </div>
+      </div>
+      <div class="card latest-alert-card">
+        <div class="card-header">
+          <h2>Latest Alert</h2>
+          <span class="live-pulse"></span>
+        </div>
+        <div id="latestAlert" class="latest-alert-body muted">
+          <div class="no-data-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <p>No alerts yet</p>
+        </div>
+      </div>
+    </div>
+
+  </main><!-- /sec-overview -->
+
+  <!-- ── SECTION: Alerts ── -->
+  <main class="content hidden" id="sec-alerts">
+    <div class="card full-card">
+      <div class="card-header">
+        <h2>Alert Log</h2>
+        <div class="toolbar">
+          <select id="filterSev" class="select-pill">
+            <option value="">All Severities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <input id="filterIP" class="input-pill" type="text" placeholder="Filter IP…" />
+          <button class="btn-icon" id="clearFilters" title="Clear filters">✕</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table" id="alertTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Severity</th>
+              <th>Type</th>
+              <th>Source</th>
+              <th>Destination</th>
+              <th>Protocol</th>
+              <th>Model Label</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="alertRows"></tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="alertCount" class="muted text-sm">0 alerts</span>
+        <span class="muted text-sm">Showing last 200</span>
+      </div>
+    </div>
+  </main><!-- /sec-alerts -->
+
+  <!-- ── SECTION: Traffic ── -->
+  <main class="content hidden" id="sec-traffic">
+    <div class="charts-row">
+      <div class="card chart-card">
+        <div class="card-header"><h2>Protocol Distribution</h2></div>
+        <div class="chart-wrap"><canvas id="protoBarChart"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-header"><h2>Alerts Over Time</h2></div>
+        <div class="chart-wrap"><canvas id="alertTimeChart"></canvas></div>
+      </div>
+    </div>
+    <div class="card full-card">
+      <div class="card-header"><h2>Flow Statistics</h2></div>
+      <div id="flowStats" class="flow-stats-grid"></div>
+    </div>
+  </main><!-- /sec-traffic -->
+
+  <!-- ── SECTION: Models ── -->
+  <main class="content hidden" id="sec-models">
+    <div class="card full-card" id="metricsCard">
+      <div class="card-header">
+        <h2>Model Performance</h2>
+        <span class="card-badge">Last Training Run</span>
+      </div>
+      <div id="metricsBody" class="metrics-body">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <span>Loading metrics…</span>
+        </div>
+      </div>
+    </div>
+    <div class="charts-row">
+      <div class="card chart-card">
+        <div class="card-header"><h2>Accuracy Comparison</h2></div>
+        <div class="chart-wrap"><canvas id="accChart"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-header"><h2>F1 Score Comparison</h2></div>
+        <div class="chart-wrap"><canvas id="f1Chart"></canvas></div>
+      </div>
+    </div>
+  </main><!-- /sec-models -->
+
+</div><!-- /layout -->
+
+<!-- ── Toast container ── -->
+<div id="toastContainer" class="toast-container"></div>
+
+<!-- Chart.js from CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Data & outputs (keep repo lightweight)
+data/raw/
+data/processed/
+data/models/
+reports/figures/
+reports/*.json
+
+# Local logs
+*.log
+
