@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Intrusion Detection System (IDS) using Machine Learning
 
 A real-world, portfolio-ready **Intrusion Detection System (IDS)** project that simulates how modern IDS/NSM pipelines:
@@ -149,3 +150,6 @@ This project is for **defensive security learning**. Test only on networks and s
 - Implemented and benchmarked **RF/DT/SVM/KNN + TensorFlow NN**, reporting accuracy/precision/recall/F1 and confusion matrices.
 - Delivered a **Flask monitoring dashboard** with live traffic stats, protocol distribution, and alert log API.
 
+=======
+# Intrusion-Detection-System
+>>>>>>> e0aa5350f4544b9af2d06931119cc9c075187cab
